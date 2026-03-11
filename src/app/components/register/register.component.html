@@ -1,0 +1,80 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-header">
+      <h1>Create your account</h1>
+      <p>Join SkillSwap and start your freelance journey</p>
+    </div>
+
+    <div class="alert alert-error" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </div>
+
+    <div class="alert alert-success" *ngIf="suggestedUsername">
+      💡 Username taken. Suggested: <strong>{{ suggestedUsername }}</strong>
+      <button class="btn btn-sm btn-outline" style="margin-left:12px" (click)="useSuggested()">Use this</button>
+    </div>
+
+    <form (ngSubmit)="submit()" class="auth-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Full Name *</label>
+          <input [(ngModel)]="name" id="name" name="name" type="text" placeholder="John Doe" required />
+        </div>
+        <div class="form-group">
+          <label for="username">Username *</label>
+          <input [(ngModel)]="username" id="username" name="username" type="text" placeholder="johndoe" required />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email *</label>
+        <input [(ngModel)]="email" id="email" name="email" type="email" placeholder="you@example.com" required />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password * (min. 8 chars)</label>
+        <input [(ngModel)]="password" id="password" name="password" type="password" placeholder="••••••••" required />
+      </div>
+
+      <div class="form-group">
+        <label for="bio">Bio *</label>
+        <textarea
+          [(ngModel)]="bio"
+          id="bio"
+          name="bio"
+          placeholder="Tell us about yourself and your expertise..."
+          required
+        ></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Skills * (press Enter or comma to add)</label>
+        <div class="skills-input-wrap">
+          <div class="skills-tags">
+            <span class="skill-chip" *ngFor="let skill of skills">
+              {{ skill }}
+              <button type="button" class="remove-skill" (click)="removeSkill(skill)">×</button>
+            </span>
+            <input
+              [(ngModel)]="skillInput"
+              name="skillInput"
+              type="text"
+              placeholder="e.g. Angular, Node.js"
+              (keydown)="onSkillKeydown($event)"
+              class="skills-inline-input"
+            />
+          </div>
+          <button type="button" class="btn btn-sm btn-outline" (click)="addSkill()">Add</button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full" [disabled]="submitting">
+        {{ submitting ? 'Creating Account...' : 'Create Account' }}
+      </button>
+    </form>
+
+    <p class="auth-footer">
+      Already have an account? <a routerLink="/login">Sign in</a>
+    </p>
+  </div>
+</div>

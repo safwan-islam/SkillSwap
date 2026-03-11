@@ -1,0 +1,200 @@
+<div class="page">
+  <div class="container">
+
+    <div class="spinner-wrap" *ngIf="loading">
+      <div class="spinner"></div>
+    </div>
+
+    <div class="detail-layout" *ngIf="!loading && job">
+
+      <!-- ── LEFT: Main ── -->
+      <div class="detail-main">
+
+        <!-- Job header -->
+        <div class="card job-header-card">
+          <div class="job-meta-row">
+            <span class="job-cat">{{ job.category }}</span>
+            <span class="badge" [ngClass]="'badge-' + job.status">
+              {{ job.status === 'in_progress' ? 'In Progress' : (job.status | titlecase) }}
+            </span>
+          </div>
+
+          <h1>{{ job.title }}</h1>
+
+          <div class="job-stats-row">
+            <div class="job-stat">
+              <span class="stat-lbl">Budget</span>
+              <span class="stat-val budget">${{ job.budget | number }}</span>
+            </div>
+            <div class="job-stat" *ngIf="job.owner">
+              <span class="stat-lbl">Publié par</span>
+              <a [routerLink]="['/profile', job.owner.username]" class="owner-link">
+                <div class="mini-avatar">{{ job.owner.name.charAt(0).toUpperCase() }}</div>
+                {{ job.owner.name }}
+                <span class="inline-rating" *ngIf="job.owner.rating_avg > 0">⭐ {{ job.owner.rating_avg | number:'1.1-1' }}</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="job-desc-section">
+            <span class="desc-lbl">Description du projet</span>
+            <p>{{ job.description }}</p>
+          </div>
+
+          <!-- Owner actions -->
+          <div class="card-actions-row" *ngIf="isOwner">
+            <a [routerLink]="['/jobs', job.id, 'edit']" class="btn btn-secondary btn-sm">Modifier</a>
+            <button class="btn btn-primary btn-sm" (click)="completeJob()" [disabled]="actionLoading" *ngIf="canComplete">
+              {{ actionLoading ? 'En cours...' : '✓ Terminer le job' }}
+            </button>
+          </div>
+
+          <!-- Freelancer complete -->
+          <div class="card-actions-row" *ngIf="isFreelancer && canComplete">
+            <button class="btn btn-primary btn-sm" (click)="completeJob()" [disabled]="actionLoading">
+              {{ actionLoading ? 'En cours...' : '✓ Terminer le job' }}
+            </button>
+          </div>
+
+          <p class="alert alert-error" *ngIf="actionError">{{ actionError }}</p>
+        </div>
+
+        <!-- Assigned freelancer -->
+        <div class="card freelancer-card" *ngIf="job.freelancer && job.status !== 'open'">
+          <span class="fl-lbl">Freelance assigné</span>
+          <a [routerLink]="['/profile', job.freelancer.username]" class="freelancer-link">
+            <div class="avatar-md">{{ job.freelancer.name.charAt(0).toUpperCase() }}</div>
+            <div>
+              <div class="fl-name">{{ job.freelancer.name }}</div>
+              <div class="fl-rating" *ngIf="job.freelancer.rating_avg > 0">⭐ {{ job.freelancer.rating_avg | number:'1.1-1' }}</div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Submit proposal (non-owner, open job) -->
+        <div class="card proposal-form-card" *ngIf="canSubmitProposal">
+          <p class="section-head">Soumettre une proposition</p>
+
+          <p class="alert alert-error" *ngIf="propError">{{ propError }}</p>
+          <p class="alert alert-success" *ngIf="propSuccess">✓ Proposition envoyée avec succès!</p>
+
+          <form (ngSubmit)="submitProposal()" *ngIf="!propSuccess">
+            <div class="form-group">
+              <label for="propPrice">Votre prix (USD)</label>
+              <input [(ngModel)]="propPrice" id="propPrice" name="propPrice" type="number" placeholder="ex: 800" required />
+            </div>
+            <div class="form-group" style="margin-top:14px">
+              <label for="propCover">Lettre de motivation</label>
+              <textarea
+                [(ngModel)]="propCoverLetter"
+                id="propCover"
+                name="propCover"
+                rows="5"
+                placeholder="Expliquez pourquoi vous êtes le meilleur candidat..."
+                required
+              ></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="margin-top:16px" [disabled]="propLoading">
+              {{ propLoading ? 'Envoi...' : 'Envoyer la proposition' }}
+            </button>
+          </form>
+        </div>
+
+        <!-- Review section (completed jobs) -->
+        <div class="card review-card" *ngIf="job.status === 'completed'">
+          <p class="section-head">Avis</p>
+
+          <!-- Leave review form (owner or freelancer, not yet submitted) -->
+          <div *ngIf="canReview && !revSuccess">
+            <p class="sub-heading">Laisser un avis pour <strong>{{ reviewTargetName }}</strong></p>
+
+            <p class="alert alert-error" *ngIf="revError">{{ revError }}</p>
+
+            <form (ngSubmit)="submitReview()">
+              <div class="form-group">
+                <label>Note (1–5)</label>
+                <div class="star-picker">
+                  <button
+                    type="button"
+                    class="star-btn"
+                    *ngFor="let s of [1,2,3,4,5]"
+                    [class.selected]="revRating >= s"
+                    (click)="setRating(s)"
+                  >⭐</button>
+                  <span class="rating-text">{{ revRating > 0 ? revRating + '/5' : 'Sélectionner' }}</span>
+                </div>
+              </div>
+              <div class="form-group" style="margin-top:14px">
+                <label for="revComment">Commentaire (optionnel)</label>
+                <textarea [(ngModel)]="revComment" id="revComment" name="revComment" rows="3" placeholder="Partagez votre expérience..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="margin-top:16px" [disabled]="revLoading">
+                {{ revLoading ? 'Envoi...' : 'Soumettre l\'avis' }}
+              </button>
+            </form>
+          </div>
+
+          <p class="alert alert-success" *ngIf="revSuccess">✓ Avis soumis! La note a été mise à jour.</p>
+
+          <!-- Existing reviews -->
+          <div class="reviews-list" *ngIf="reviews.length > 0">
+            <p class="sub-heading" style="margin-top:24px;padding-top:20px;border-top:1px solid var(--separator)">Avis pour ce job</p>
+            <div class="review-item" *ngFor="let r of reviews">
+              <div class="rev-stars">
+                <span *ngFor="let s of getStars(r.rating)">⭐</span>
+                <span class="rev-score">{{ r.rating }}/5</span>
+              </div>
+              <p class="rev-comment" *ngIf="r.comment">"{{ r.comment }}"</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ── RIGHT: Proposals sidebar (owner only) ── -->
+      <div class="detail-sidebar" *ngIf="isOwner && job.status !== 'completed'">
+        <div class="card proposals-card">
+          <div class="proposals-header">
+            <h4>Propositions</h4>
+            <span class="count-chip">{{ proposals.length }}</span>
+          </div>
+
+          <div class="empty-state small" *ngIf="proposals.length === 0">
+            <div class="empty-icon">📭</div>
+            <p>Aucune proposition pour l'instant</p>
+          </div>
+
+          <div class="proposal-item" *ngFor="let p of proposals">
+            <div class="prop-top">
+              <a [routerLink]="['/profile', p.freelancer!.username]" class="proposer-info" *ngIf="p.freelancer">
+                <div class="mini-avatar">{{ p.freelancer.name.charAt(0).toUpperCase() }}</div>
+                <div>
+                  <div class="prop-name">{{ p.freelancer.name }}</div>
+                  <div class="prop-rating" *ngIf="p.freelancer.rating_avg > 0">⭐ {{ p.freelancer.rating_avg | number:'1.1-1' }}</div>
+                </div>
+              </a>
+              <div class="prop-price">${{ p.price | number }}</div>
+            </div>
+
+            <p class="prop-letter">{{ p.cover_letter | slice:0:160 }}{{ p.cover_letter.length > 160 ? '…' : '' }}</p>
+
+            <div class="prop-actions">
+              <span class="badge" [ngClass]="'badge-' + p.status">{{ p.status | titlecase }}</span>
+              <button
+                class="btn btn-primary btn-sm"
+                (click)="acceptProposal(p.id)"
+                [disabled]="actionLoading"
+                *ngIf="p.status === 'pending'"
+              >
+                Accepter
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,110 @@
+<div class="jobs-page">
+  <div class="container">
+
+    <!-- Header -->
+    <div class="page-top fade-up">
+      <h1>Find Work</h1>
+      <p>{{ allJobs.length }} opportunities available right now</p>
+    </div>
+
+    <!-- Search bar -->
+    <div class="search-row fade-up" style="animation-delay:0.05s">
+      <div class="search-wrap">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input
+          [(ngModel)]="filterSearch"
+          name="search"
+          type="text"
+          placeholder="Search jobs..."
+          (input)="onFilterChange()"
+          class="search-input"
+        />
+      </div>
+      <a routerLink="/jobs/new" class="btn btn-primary" *ngIf="isLoggedIn">Post a Job</a>
+    </div>
+
+    <!-- Category pills — from real API data -->
+    <div class="category-row fade-up" style="animation-delay:0.1s" *ngIf="availableCategories.length > 0">
+      <button
+        class="cat-pill"
+        [class.active]="filterCategory === ''"
+        (click)="selectCategory('')"
+      >All</button>
+      <button
+        class="cat-pill"
+        *ngFor="let cat of availableCategories"
+        [class.active]="filterCategory === cat"
+        (click)="selectCategory(cat)"
+      >{{ cat }}</button>
+    </div>
+
+    <!-- Status + budget filters -->
+    <div class="filter-row fade-up" style="animation-delay:0.15s">
+      <div class="filter-group">
+        <label>Status</label>
+        <select [(ngModel)]="filterStatus" name="status" (change)="onFilterChange()">
+          <option value="">All</option>
+          <option value="open">Open</option>
+          <option value="in_progress">In Progress</option>
+          <option value="completed">Completed</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Min budget</label>
+        <input
+          [(ngModel)]="filterMinBudget"
+          name="minBudget"
+          type="number"
+          placeholder="$0"
+          (input)="onFilterChange()"
+        />
+      </div>
+      <button class="btn btn-ghost btn-sm clear-btn" (click)="resetFilters()" *ngIf="hasActiveFilters">
+        Clear filters
+      </button>
+    </div>
+
+    <!-- Loading -->
+    <div class="spinner-wrap" *ngIf="loading">
+      <div class="spinner"></div>
+    </div>
+
+    <!-- Results -->
+    <ng-container *ngIf="!loading">
+      <p class="results-label">{{ jobs.length }} result{{ jobs.length !== 1 ? 's' : '' }}</p>
+
+      <div class="empty-state" *ngIf="jobs.length === 0">
+        <div class="empty-icon">🔍</div>
+        <h3>No jobs match your filters</h3>
+        <p>Try adjusting or clearing your filters</p>
+        <button class="btn btn-secondary" style="margin-top:16px" (click)="resetFilters()">Clear filters</button>
+      </div>
+
+      <div class="jobs-grid" *ngIf="jobs.length > 0">
+        <div
+          class="job-card"
+          *ngFor="let job of jobs; let i = index"
+          (click)="viewJob(job.id)"
+          [style.animation-delay]="(i * 0.04) + 's'"
+        >
+          <div class="job-card-header">
+            <span class="job-cat-label">{{ job.category }}</span>
+            <span class="badge" [ngClass]="'badge-' + job.status">
+              {{ job.status === 'in_progress' ? 'In progress' : (job.status | titlecase) }}
+            </span>
+          </div>
+          <h3>{{ job.title }}</h3>
+          <p class="job-desc">{{ job.description | slice:0:110 }}{{ (job.description.length) > 110 ? '…' : '' }}</p>
+          <div class="job-footer">
+            <span class="job-budget">${{ job.budget | number }}</span>
+            <div class="job-poster" *ngIf="job.owner">
+              <div class="mini-ava">{{ job.owner.name.charAt(0).toUpperCase() }}</div>
+              <span>{{ job.owner.name }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+  </div>
+</div>

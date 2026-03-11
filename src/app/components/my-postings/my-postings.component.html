@@ -1,0 +1,46 @@
+<div class="page">
+  <div class="container">
+
+    <div class="page-top">
+      <div class="page-header">
+        <h1>My Job Postings</h1>
+        <p>Manage all the jobs you've posted on SkillSwap</p>
+      </div>
+      <a routerLink="/jobs/new" class="btn btn-primary">+ Post New Job</a>
+    </div>
+
+    <div class="spinner-wrap" *ngIf="loading">
+      <div class="spinner"></div>
+    </div>
+
+    <div class="empty-state" *ngIf="!loading && jobs.length === 0">
+      <div class="empty-icon">📋</div>
+      <h3>No postings yet</h3>
+      <p>Start by posting your first job</p>
+      <a routerLink="/jobs/new" class="btn btn-primary" style="margin-top:20px">Post a Job</a>
+    </div>
+
+    <div class="postings-list" *ngIf="!loading && jobs.length > 0">
+      <div class="posting-card card" *ngFor="let job of jobs">
+        <div class="posting-main">
+          <div>
+            <div class="posting-meta">
+              <span class="job-cat">{{ job.category }}</span>
+              <span class="badge" [ngClass]="'badge-' + job.status">
+                {{ job.status === 'in_progress' ? 'In Progress' : (job.status | titlecase) }}
+              </span>
+            </div>
+            <h3>{{ job.title }}</h3>
+            <p class="posting-desc">{{ job.description | slice:0:100 }}{{ job.description.length > 100 ? '...' : '' }}</p>
+          </div>
+          <div class="posting-budget">${{ job.budget | number }}</div>
+        </div>
+        <div class="posting-actions">
+          <a [routerLink]="['/jobs', job.id]" class="btn btn-outline btn-sm">View Details</a>
+          <a [routerLink]="['/jobs', job.id, 'edit']" class="btn btn-outline btn-sm">✏️ Edit</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

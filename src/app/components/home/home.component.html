@@ -1,0 +1,74 @@
+<div class="home">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-eyebrow fade-up">Freelance marketplace</div>
+    <h1 class="hero-title fade-up" style="animation-delay:0.06s">
+      The place where<br>
+      <em>great work</em> gets done.
+    </h1>
+    <p class="hero-sub fade-up" style="animation-delay:0.12s">
+      Connect with talented freelancers or find your next project.<br>
+      No commissions. No friction. Just work.
+    </p>
+    <div class="hero-cta fade-up" style="animation-delay:0.18s">
+      <ng-container *ngIf="!isLoggedIn">
+        <a routerLink="/register" class="btn btn-primary btn-lg">Start for free</a>
+        <a routerLink="/jobs" class="btn btn-secondary btn-lg">Browse jobs</a>
+      </ng-container>
+      <ng-container *ngIf="isLoggedIn">
+        <a routerLink="/jobs/new" class="btn btn-primary btn-lg">Post a job</a>
+        <a routerLink="/jobs" class="btn btn-secondary btn-lg">Find work</a>
+      </ng-container>
+    </div>
+
+    <!-- Stats -->
+    <div class="hero-stats fade-up" style="animation-delay:0.24s" *ngIf="stats">
+      <div class="stat">
+        <span class="stat-n">{{ stats.total_users | number }}</span>
+        <span class="stat-l">Members</span>
+      </div>
+      <div class="stat-sep"></div>
+      <div class="stat">
+        <span class="stat-n">{{ stats.active_jobs | number }}</span>
+        <span class="stat-l">Active jobs</span>
+      </div>
+      <div class="stat-sep"></div>
+      <div class="stat">
+        <span class="stat-n">${{ stats.total_value_moved | number:'1.0-0' }}</span>
+        <span class="stat-l">Value moved</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Divider -->
+  <div class="section-divider"></div>
+
+  <!-- How it works -->
+  <section class="how-section">
+    <div class="container">
+      <p class="section-eyebrow">How it works</p>
+      <h2 class="section-title">Simple by design.</h2>
+      <div class="steps">
+        <div class="step fade-up" style="animation-delay:0.0s">
+          <div class="step-num">1</div>
+          <h3>Post your job</h3>
+          <p>Describe what you need, set a budget, and reach skilled freelancers immediately.</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step fade-up" style="animation-delay:0.08s">
+          <div class="step-num">2</div>
+          <h3>Review proposals</h3>
+          <p>Freelancers send tailored proposals. Compare, evaluate, and pick the best fit.</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step fade-up" style="animation-delay:0.16s">
+          <div class="step-num">3</div>
+          <h3>Collaborate & pay</h3>
+          <p>Work together, complete the project, and build a track record of great work.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>

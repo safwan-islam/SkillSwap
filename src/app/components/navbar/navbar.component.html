@@ -1,0 +1,27 @@
+<nav class="navbar">
+  <div class="nav-inner">
+    <a routerLink="/" class="nav-logo">SkillSwap</a>
+
+    <div class="nav-links">
+      <a routerLink="/jobs" routerLinkActive="active" class="nav-link">Find Work</a>
+      <ng-container *ngIf="isLoggedIn">
+        <a routerLink="/jobs/new" routerLinkActive="active" class="nav-link">Post a Job</a>
+        <a routerLink="/jobs/my-postings" routerLinkActive="active" class="nav-link">My Jobs</a>
+        <a routerLink="/my-bids" routerLinkActive="active" class="nav-link">My Bids</a>
+      </ng-container>
+    </div>
+
+    <div class="nav-end">
+      <ng-container *ngIf="isLoggedIn">
+        <a [routerLink]="['/profile', currentUser?.username]" class="nav-avatar">
+          {{ currentUser?.name?.charAt(0)?.toUpperCase() }}
+        </a>
+        <button (click)="logout()" class="btn btn-secondary btn-sm">Sign Out</button>
+      </ng-container>
+      <ng-container *ngIf="!isLoggedIn">
+        <a routerLink="/login" class="nav-link">Sign In</a>
+        <a routerLink="/register" class="btn btn-primary btn-sm">Get Started</a>
+      </ng-container>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,54 @@
+<div class="form-page">
+  <div class="container">
+    <div class="form-header">
+      <a [routerLink]="['/jobs', jobId]" class="back-link">← Back to Job</a>
+      <h1>Edit Job</h1>
+      <p>Update your job posting details</p>
+    </div>
+
+    <p class="alert alert-error" *ngIf="errorMessage">{{ errorMessage }}</p>
+    <p class="alert alert-success" *ngIf="successMessage">{{ successMessage }}</p>
+
+    <form (ngSubmit)="submit()" class="job-form card">
+      <div class="form-group">
+        <label for="title">Job Title *</label>
+        <input [(ngModel)]="form.title" id="title" name="title" type="text" required />
+      </div>
+
+      <div class="form-group">
+        <label for="description">Project Description *</label>
+        <textarea [(ngModel)]="form.description" id="description" name="description" rows="6"></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="budget">Budget (USD)</label>
+          <input [(ngModel)]="form.budget" id="budget" name="budget" type="number" />
+        </div>
+
+        <div class="form-group">
+          <label for="category">Category</label>
+          <select [(ngModel)]="form.category" id="category" name="category">
+            <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="status">Status</label>
+        <select [(ngModel)]="form.status" id="status" name="status">
+          <option value="open">Open</option>
+          <option value="in_progress">In Progress</option>
+          <option value="completed">Completed</option>
+        </select>
+      </div>
+
+      <div class="form-actions">
+        <a [routerLink]="['/jobs', jobId]" class="btn btn-outline">Cancel</a>
+        <button type="submit" class="btn btn-primary" [disabled]="submitting">
+          {{ submitting ? 'Saving...' : '💾 Save Changes' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

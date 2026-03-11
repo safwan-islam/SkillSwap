@@ -1,0 +1,66 @@
+<div class="form-page">
+  <div class="container">
+    <div class="form-header">
+      <a routerLink="/jobs" class="back-link">← Back to Jobs</a>
+      <h1>Post a New Job</h1>
+      <p>Fill in the details to attract the best freelancers</p>
+    </div>
+
+    <p class="alert alert-error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+    <form (ngSubmit)="submit()" class="job-form card">
+      <div class="form-group">
+        <label for="title">Job Title *</label>
+        <input
+          [(ngModel)]="form.title"
+          id="title"
+          name="title"
+          type="text"
+          placeholder="e.g. Build a React E-commerce Website"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="description">Project Description *</label>
+        <textarea
+          [(ngModel)]="form.description"
+          id="description"
+          name="description"
+          rows="6"
+          placeholder="Describe your project in detail: requirements, deliverables, timeline expectations..."
+          required
+        ></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="budget">Budget (USD) *</label>
+          <input
+            [(ngModel)]="form.budget"
+            id="budget"
+            name="budget"
+            type="number"
+            placeholder="e.g. 500"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="category">Category *</label>
+          <select [(ngModel)]="form.category" id="category" name="category" required>
+            <option value="">Select a category</option>
+            <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <a routerLink="/jobs" class="btn btn-outline">Cancel</a>
+        <button type="submit" class="btn btn-primary" [disabled]="submitting">
+          {{ submitting ? 'Posting...' : ' Post Job' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

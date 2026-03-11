@@ -1,0 +1,56 @@
+<div class="page">
+  <div class="container">
+    <div class="page-header">
+      <h1>My Bids</h1>
+      <p>Track all proposals you've submitted on SkillSwap</p>
+    </div>
+
+    <div class="spinner-wrap" *ngIf="loading">
+      <div class="spinner"></div>
+    </div>
+
+    <p class="alert alert-error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+    <div class="empty-state" *ngIf="!loading && proposals.length === 0 && !errorMessage">
+      <div class="empty-icon">📤</div>
+      <h3>No bids yet</h3>
+      <p>Browse jobs and submit proposals to get started</p>
+      <a routerLink="/jobs" class="btn btn-primary" style="margin-top:20px">Browse Jobs</a>
+    </div>
+
+    <div class="bids-list" *ngIf="!loading && proposals.length > 0">
+      <div class="bid-card card" *ngFor="let p of proposals">
+        <div class="bid-header">
+          <span class="badge" [ngClass]="'badge-' + p.status">{{ p.status | titlecase }}</span>
+          <div class="bid-price">${{ p.price | number }}</div>
+        </div>
+
+        <h3 class="bid-job-title" *ngIf="p.job">
+          <a [routerLink]="['/jobs', p.job_id]">{{ p.job.title }}</a>
+        </h3>
+        <a [routerLink]="['/jobs', p.job_id]" class="bid-job-link" *ngIf="!p.job">View Job →</a>
+
+        <div class="bid-job-meta" *ngIf="p.job">
+          <span class="badge" [ngClass]="'badge-' + p.job.status">
+            {{ p.job.status === 'in_progress' ? 'In Progress' : (p.job.status | titlecase) }}
+          </span>
+          <span class="job-cat">{{ p.job.category }}</span>
+        </div>
+
+        <p class="bid-letter">{{ p.cover_letter | slice:0:200 }}{{ p.cover_letter.length > 200 ? '...' : '' }}</p>
+
+        <div class="bid-actions">
+          <a [routerLink]="['/jobs', p.job_id]" class="btn btn-outline btn-sm">View Job</a>
+          <button
+            class="btn btn-danger btn-sm"
+            (click)="withdrawBid(p.id)"
+            [disabled]="withdrawingId === p.id"
+            *ngIf="p.status === 'pending'"
+          >
+            {{ withdrawingId === p.id ? 'Withdrawing...' : '🗑 Withdraw' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

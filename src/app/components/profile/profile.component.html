@@ -1,0 +1,85 @@
+<div class="page">
+  <div class="container">
+
+    <div class="spinner-wrap" *ngIf="loading">
+      <div class="spinner"></div>
+    </div>
+
+    <p class="alert alert-error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+    <div class="profile-layout" *ngIf="!loading && user">
+
+      <!-- Left: Profile card -->
+      <div class="profile-sidebar">
+        <div class="profile-card card">
+          <div class="profile-avatar-lg">
+            {{ user.name.charAt(0).toUpperCase() }}
+          </div>
+
+          <h1>{{ user.name }}</h1>
+          <p class="profile-username">{{ '@' + user.username }}</p>
+
+          <div class="profile-rating" *ngIf="user.rating_avg > 0">
+            <span *ngFor="let s of getStarArray(user.rating_avg)">&#11088;</span>
+            <span *ngFor="let s of getEmptyStarArray(user.rating_avg)">&#9734;</span>
+            <strong>{{ user.rating_avg | number:'1.1-1' }}</strong>
+          </div>
+          <p class="no-rating" *ngIf="!user.rating_avg || user.rating_avg === 0">No ratings yet</p>
+
+          <div class="profile-stats">
+            <div class="pstat">
+              <span class="pstat-val">{{ user.completed_jobs }}</span>
+              <span class="pstat-lbl">Jobs Done</span>
+            </div>
+            <div class="pstat-divider"></div>
+            <div class="pstat">
+              <span class="pstat-val">{{ user.rating_avg | number:'1.1-1' }}</span>
+              <span class="pstat-lbl">Rating</span>
+            </div>
+          </div>
+
+          <div class="profile-section">
+            <span class="section-lbl">About</span>
+            <p class="profile-bio">{{ user.bio }}</p>
+          </div>
+
+          <div class="profile-section">
+            <span class="section-lbl">Skills</span>
+            <div class="profile-skills">
+              <span class="skill-chip" *ngFor="let skill of user.skills">{{ skill }}</span>
+            </div>
+          </div>
+
+          <div class="own-badge" *ngIf="isOwnProfile">
+            This is your profile
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Reviews -->
+      <div class="profile-main">
+        <h2>Reviews ({{ reviews.length }})</h2>
+
+        <div class="empty-state" *ngIf="reviews.length === 0">
+          <div class="empty-icon">&#128172;</div>
+          <h3>No reviews yet</h3>
+          <p>Reviews will appear here after completed jobs</p>
+        </div>
+
+        <div class="reviews-grid" *ngIf="reviews.length > 0">
+          <div class="review-card card" *ngFor="let r of reviews">
+            <div class="rev-header">
+              <div class="rev-stars">
+                <span *ngFor="let s of getStarArray(r.rating)">&#11088;</span>
+                <span class="rev-score">{{ r.rating }}/5</span>
+              </div>
+            </div>
+            <p class="rev-comment" *ngIf="r.comment">"{{ r.comment }}"</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>

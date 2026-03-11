@@ -1,0 +1,356 @@
+:host {
+  display: block;
+  background: var(--white);
+  min-height: calc(100vh - 52px);
+}
+
+.page { padding: 48px 0 80px; }
+
+.detail-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 24px;
+  align-items: flex-start;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.detail-main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Job header */
+.job-header-card {
+  h1 {
+    font-size: 2rem;
+    letter-spacing: -0.03em;
+    margin: 12px 0 20px;
+    line-height: 1.15;
+  }
+}
+
+.job-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.job-cat {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--label-4);
+}
+
+.job-stats-row {
+  display: flex;
+  gap: 36px;
+  padding: 18px 0;
+  border-top: 1px solid var(--separator);
+  border-bottom: 1px solid var(--separator);
+  margin-bottom: 20px;
+}
+
+.job-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  .stat-lbl {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--label-4);
+    font-weight: 600;
+  }
+
+  .stat-val {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--label);
+
+    &.budget {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+    }
+  }
+}
+
+.owner-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--label);
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: color 0.18s;
+
+  &:hover { color: var(--blue); }
+}
+
+.inline-rating {
+  font-size: 12px;
+  color: #8a5000;
+  font-weight: 500;
+}
+
+.mini-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--off-2);
+  color: var(--label-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.job-desc-section {
+  .desc-lbl {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--label-4);
+    margin-bottom: 10px;
+  }
+
+  p {
+    font-size: 15px;
+    color: var(--label-2);
+    line-height: 1.75;
+    white-space: pre-wrap;
+    margin: 0;
+    font-weight: 300;
+  }
+}
+
+.card-actions-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--separator);
+}
+
+/* Freelancer card */
+.freelancer-card {
+  .fl-lbl {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--label-4);
+    margin-bottom: 14px;
+  }
+}
+
+.freelancer-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--label);
+
+  &:hover .fl-name { color: var(--blue); }
+}
+
+.avatar-md {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--off-2);
+  color: var(--label-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.fl-name { font-weight: 600; font-size: 0.95rem; }
+.fl-rating { font-size: 12px; color: #8a5000; margin-top: 2px; }
+
+/* Proposal form */
+.proposal-form-card, .review-card {
+  .section-head {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: var(--label);
+  }
+}
+
+/* Star picker */
+.star-picker {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.star-btn {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  opacity: 0.2;
+  transition: opacity 0.14s, transform 0.14s;
+  padding: 4px;
+
+  &.selected { opacity: 1; }
+  &:hover { transform: scale(1.15); opacity: 0.9; }
+}
+
+.rating-text {
+  font-size: 12px;
+  color: var(--label-3);
+  margin-left: 8px;
+  font-weight: 500;
+}
+
+.sub-heading {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--label-3);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0 0 14px;
+}
+
+.reviews-list {
+  margin-top: 22px;
+  padding-top: 22px;
+  border-top: 1px solid var(--separator);
+}
+
+.review-item {
+  background: var(--off);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 10px;
+}
+
+.rev-stars {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.rev-score {
+  font-size: 12px;
+  color: var(--label-3);
+  font-weight: 600;
+  margin-left: 6px;
+}
+
+.rev-comment {
+  font-size: 13px;
+  color: var(--label-3);
+  font-style: italic;
+  margin: 0;
+  font-weight: 300;
+}
+
+/* ── Sidebar ── */
+.detail-sidebar {
+  position: sticky;
+  top: 70px;
+}
+
+.proposals-header {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 16px;
+
+  h4 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--label);
+    margin: 0;
+  }
+}
+
+.count-chip {
+  background: var(--off-2);
+  color: var(--label-2);
+  padding: 1px 9px;
+  border-radius: 980px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.empty-state.small {
+  padding: 28px 0;
+
+  .empty-icon { font-size: 28px; }
+  p { font-size: 13px; margin: 5px 0 0; }
+}
+
+.proposal-item {
+  border-top: 1px solid var(--separator);
+  padding-top: 14px;
+  margin-top: 14px;
+
+  &:first-of-type { border-top: none; padding-top: 0; margin-top: 0; }
+}
+
+.prop-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 9px;
+}
+
+.proposer-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--label);
+
+  &:hover .prop-name { color: var(--blue); }
+}
+
+.prop-name { font-weight: 600; font-size: 13px; }
+.prop-rating { font-size: 11px; color: #8a5000; margin-top: 1px; }
+
+.prop-price {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
+  color: var(--label);
+  flex-shrink: 0;
+}
+
+.prop-letter {
+  font-size: 12.5px;
+  color: var(--label-3);
+  line-height: 1.6;
+  margin: 0 0 10px;
+  font-weight: 300;
+}
+
+.prop-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

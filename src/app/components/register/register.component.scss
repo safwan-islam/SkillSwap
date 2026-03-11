@@ -1,0 +1,116 @@
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: calc(100vh - 52px);
+  background: var(--off);
+  padding: 48px 22px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 540px;
+  background: var(--white);
+  border: 1px solid var(--separator);
+  border-radius: var(--radius-xl);
+  padding: 40px 36px;
+  box-shadow: var(--shadow-xl);
+  animation: fadeUp 0.4s cubic-bezier(0.4,0,0.2,1) both;
+}
+
+.auth-header {
+  margin-bottom: 28px;
+
+  h1 { font-size: 2rem; letter-spacing: -0.03em; margin-bottom: 6px; }
+  p { font-size: 14px; color: var(--label-3); font-weight: 300; }
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* Skills input */
+.skills-input-wrap {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.skills-tags {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  padding: 9px 12px;
+  background: var(--off);
+  border: 1.5px solid transparent;
+  border-radius: var(--radius);
+  min-height: 44px;
+  transition: all 0.2s;
+
+  &:focus-within {
+    background: var(--white);
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(0,113,227,0.12);
+  }
+}
+
+.skill-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  background: var(--label);
+  color: white;
+  border-radius: 980px;
+  font-size: 12px;
+  font-weight: 500;
+
+  .remove-skill {
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.6);
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1;
+    padding: 0;
+    display: flex;
+    align-items: center;
+
+    &:hover { color: white; }
+  }
+}
+
+.skills-inline-input {
+  flex: 1;
+  min-width: 80px;
+  border: none;
+  outline: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  color: var(--label);
+  background: transparent;
+  padding: 0;
+
+  &::placeholder { color: var(--label-4); }
+}
+
+.btn-full { width: 100%; margin-top: 4px; }
+
+.auth-footer {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 13px;
+  color: var(--label-3);
+
+  a { color: var(--blue); font-weight: 500; }
+}
