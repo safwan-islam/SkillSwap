@@ -1,4 +1,4 @@
-# SkillSwap 🔄
+# SkillSwap
 
 Une plateforme freelance développée en **Angular 19**, connectée à une API REST backend.
 
@@ -6,7 +6,7 @@ SkillSwap met en relation des clients qui publient des offres d'emploi et des fr
 
 ---
 
-## 🚀 Fonctionnalités
+## Fonctionnalités
 
 - **Authentification** — Inscription, connexion, JWT stocké dans le localStorage
 - **Intercepteur HTTP** — Ajoute automatiquement le token Bearer sur toutes les requêtes protégées
@@ -19,7 +19,7 @@ SkillSwap met en relation des clients qui publient des offres d'emploi et des fr
 
 ---
 
-## 🛠️ Technologies utilisées
+## Technologies utilisées
 
 | Technologie | Version |
 |---|---|
@@ -30,7 +30,7 @@ SkillSwap met en relation des clients qui publient des offres d'emploi et des fr
 
 ---
 
-## 📁 Structure du projet
+## Structure du projet
 
 ```
 src/
@@ -111,7 +111,7 @@ Ouvrir le navigateur à `http://localhost:4200`
 
 ---
 
-## 📋 Flux métier
+## Flux métier
 
 ```
 User A s'inscrit
@@ -139,7 +139,7 @@ Les notes moyennes sont mises à jour automatiquement
 
 ---
 
-## 🔐 Flux d'authentification
+## Flux d'authentification
 
 1. L'utilisateur se connecte → l'API retourne `token` + `user`
 2. Le token est stocké dans le `localStorage` sous la clé `skillswap_token`
@@ -148,16 +148,9 @@ Les notes moyennes sont mises à jour automatiquement
 
 ---
 
-## 👥 Équipe
+## Équipe
 
 | Nom | GitHub |
 |---|---|
 | Membre 1 | [@safwan-islam](https://github.com/safwan-islam) |
 | Membre 2 | [@taffy-ai](https://github.com/taffy-ai) |
-
----
-
-## 📚 Cours
-
-**420-TT4-AS** — Tendances Technologiques  
-Collège LaSalle — Montréal
